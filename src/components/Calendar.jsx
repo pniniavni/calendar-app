@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useGetEventsQuery } from "../app/eventsApi";
 import Day from "./Day";
 import { toDateKey } from "../utils/date";
 
@@ -7,10 +8,7 @@ const WEEK_DAYS = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
 export default function Calendar({ selectedDate, onSelect }) {
   const [month, setMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
 
-  // TODO 3: החליפי את שלוש השורות הבאות ב-useGetEventsQuery
-  const events = [];
-  const isLoading = false;
-  const isError = false;
+  const { data: events = [], isLoading, isError } = useGetEventsQuery();
 
   const year = month.getFullYear();
   const index = month.getMonth();
